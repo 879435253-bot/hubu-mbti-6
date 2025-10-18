@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>后台 · 报名汇总 & 一键分组</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <style>.hero__inner{background:linear-gradient(140deg, rgba(255,179,197,.55), rgba(199,179,254,.45));}</style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero__inner">
+        <h1 class="hero__title" style="font-family:Inter,system-ui">后台 · 数据汇总 & 分组</h1>
+        <div class="romance-marquee"><span>管理视图</span></div>
+      </div>
+    </header>
+
+    <main class="card card--glass">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button id="refresh" class="btn btn--primary">刷新数据</button>
+        <button id="exportCSV" class="btn btn--ghost">导出 CSV</button>
+        <button id="makeGroups" class="btn btn--primary">一键生成小组</button>
+      </div>
+      <p id="stats" class="hint" style="margin-top:10px"></p>
+      <div id="tableWrap" class="card" style="margin-top:10px;background:#fff"></div>
+
+      <h2 style="margin:16px 0 6px">分组结果</h2>
+      <div id="groupsWrap"></div>
+    </main>
+  </div>
+
+  <script src="groups.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

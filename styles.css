@@ -1,0 +1,110 @@
+/* v6: better tap targets, raised nav bar, longer slider, smaller poster, longer quotes */
+:root{
+  --vh: 1vh;
+  --ink:#2a2a2a;
+  --rose:#ff5f8a;
+  --pink:#ffc2d1;
+  --vio:#cbb2fe;
+  --glass: rgba(255,255,255,.6);
+  --shadow: 0 12px 40px rgba(255, 111, 145, .25);
+  --radius: 18px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --gap: clamp(12px, 3.5vw, 20px);
+  --title: clamp(22px, 5.6vw, 36px);
+  --font: clamp(14px, 3.8vw, 16px);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; padding:0;
+  font-family:'Inter', system-ui, -apple-system, 'PingFang SC','Microsoft Yahei', sans-serif;
+  color:var(--ink);
+  background: radial-gradient(120% 120% at 0% 0%, #ffe6ef 0%, #fff7fb 40%, #eef1ff 100%);
+  font-size: var(--font);
+  line-height:1.6;
+}
+.page{min-height:100%; display:flex; flex-direction:column; padding-inline:var(--gap)}
+.hero{ padding: calc(var(--safe-top) + 16px) 0 var(--gap); text-align:center; }
+.hero__inner{ background: linear-gradient(140deg, rgba(255,179,197,.55), rgba(199,179,254,.45)); border-radius: var(--radius); padding: clamp(16px, 5vw, 28px); box-shadow: var(--shadow)}
+.hero__title{ font-family:'ZCOOL XiaoWei','Noto Serif SC',serif; font-size: var(--title); margin:0 0 2px }
+.romance-marquee{ margin-top: 8px; font-size: clamp(14px, 3.8vw, 16px); color:#5f5b5b; min-height: 1.6em; overflow:hidden }
+.romance-marquee #romanceLine{ display:inline-block; animation: fadeInOut 5.5s ease-in-out infinite; white-space:nowrap }
+@keyframes fadeInOut{ 0%{opacity:0; transform:translateY(6px)} 8%{opacity:1; transform:translateY(0)} 70%{opacity:1} 100%{opacity:0; transform:translateY(-6px)} }
+
+.card{ background: var(--glass); backdrop-filter: blur(8px); border: 1px solid rgba(255, 182, 193, .35); border-radius: var(--radius); padding: clamp(14px, 4vw, 24px); box-shadow: var(--shadow) }
+.card--glass{ margin-bottom: var(--gap) }
+.form{ display:grid; gap: 14px }
+.label{ display:block; font-weight:600; margin-bottom:6px }
+.input{ width:100%; border:1px solid #f1dbe6; border-radius: 14px; padding: 12px 14px; background:#fff; font-size: 1rem }
+.input:focus{ outline:2px solid var(--pink); border-color: transparent }
+.seg{ display:inline-grid; grid-template-columns:1fr 1fr; gap:8px; background:#fff; border:1px solid #f1dbe6; border-radius: 14px; padding:6px }
+.seg input{ display:none }
+.seg label{ text-align:center; padding:10px 12px; border-radius:10px; border:1px solid transparent; cursor:pointer }
+.seg input:checked + label{ background: linear-gradient(180deg, #ffe0ea, #ffd4e1); border-color:#ffc2d1; font-weight:700 }
+
+.btn{ appearance:none; border:none; border-radius: 999px; padding: 14px 20px; font-weight:700; cursor:pointer; touch-action: manipulation }
+.btn--xl{ padding: 18px 26px; font-size: 1.05rem }
+.btn--primary{ background:var(--rose); color:#fff }
+.btn--ghost{ background:transparent; border:1.5px solid var(--rose); color:var(--rose) }
+.btn--lg{ padding: 14px 22px }
+
+.hint{ color:#7b7777; margin: 6px 2px 0 }
+.footer{ margin-top:auto; padding-bottom: calc(var(--safe-bottom) + 10px); text-align:center; color:#8a8686 }
+
+/* Quiz layout */
+.sheet{ position:fixed; inset:0; z-index:10; display:grid; grid-template-rows:auto 1fr auto; background:#fff; height: calc(var(--vh) * 100) }
+.sheet.hidden{ display:none }
+.sheet__bar{ display:flex; align-items:center; gap:10px; padding:12px clamp(12px, 4vw, 20px); border-bottom:1px solid #f1dbe6; position:sticky; top:0; background:#fff; z-index:1 }
+.icon-btn{ background:transparent; border:none; font-size:22px; padding:10px; line-height:1 }
+.progress{ flex:1; height:10px; background:#f2e2ea; border-radius:999px; overflow:hidden }
+.progress__bar{ height:100%; width:0; background: linear-gradient(90deg, var(--rose), var(--vio)); transition:width .25s }
+.progress__text{ min-width:58px; text-align:right; font-variant-numeric: tabular-nums }
+.sheet__body{ overflow:auto; -webkit-overflow-scrolling: touch; padding: 12px clamp(12px, 4vw, 20px) 88px; overscroll-behavior: contain }
+.q{ padding:16px 6px; border-bottom:1px dashed #f1dbe6; word-break: break-word }
+.q h3{ margin:0 0 10px; font-size: clamp(16px, 4.5vw, 18px) }
+.option{ display:grid; grid-template-columns: 1fr; gap:10px }
+.opt{ display:flex; gap:10px; align-items:flex-start; padding:14px; background:#fff7fb; border:1px solid #ffd6e3; border-radius:12px }
+.opt input{ width:22px; height:22px; flex: 0 0 auto; margin-top:2px; accent-color: var(--rose) }
+.q .tip{ color:#7e7a7a; font-size:.95rem; margin-top:6px }
+
+/* Longer slider with thicker track & larger thumb */
+input[type="range"]{
+  -webkit-appearance:none; width:100%; height: 14px; border-radius: 999px;
+  background: linear-gradient(90deg, #ffd6e3, #cbb2fe);
+}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none; width: 28px; height: 28px; border-radius:50%;
+  background:#ff5f8a; border:3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+input[type="range"]::-moz-range-thumb{
+  width: 28px; height: 28px; border-radius:50%; background:#ff5f8a; border:3px solid #fff;
+}
+
+/* Raised action bar (easier to点) */
+.sheet__actions{
+  display:flex; gap:12px; justify-content:space-between;
+  padding: 12px clamp(12px, 4vw, 20px);
+  background: transparent;
+}
+.sheet__actions--raised{
+  position: sticky;
+  bottom: calc(var(--safe-bottom) + 28px); /* move up from bottom */
+  z-index: 2;
+}
+.sheet__actions--raised .btn{
+  box-shadow: 0 6px 16px rgba(255,95,138,.25);
+}
+
+/* Poster smaller */
+#posterSection{ padding: var(--gap); }
+.poster-wrap.small{ width:86%; max-width: 420px; margin-inline:auto; border-radius: 20px; overflow:hidden; box-shadow: var(--shadow); background:#fff }
+.poster{ width:100%; height:auto; display:block }
+.actions{ display:flex; gap:10px; justify-content:center; margin: 12px 0 2px }
+
+@media (min-width: 760px){
+  .form{ grid-template-columns: 1fr 1fr; gap: 16px }
+  .field:nth-child(1), .field:nth-child(2), .field:nth-child(3){ grid-column: span 1 }
+  .field:nth-child(4){ grid-column: span 2 }
+  .btn--lg{ font-size:1.05rem }
+}

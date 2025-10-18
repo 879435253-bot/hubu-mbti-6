@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>湖北大学 · MBTI 浪漫测评</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@400;700&family=Ma+Shan+Zheng&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    function setVh(){ const vh = window.innerHeight*0.01; document.documentElement.style.setProperty('--vh', vh+'px'); }
+    addEventListener('resize', setVh); addEventListener('orientationchange', setVh); addEventListener('DOMContentLoaded', setVh);
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero__inner">
+        <h1 class="hero__title">湖北大学 · MBTI 浪漫测评</h1>
+        <div class="romance-marquee"><span id="romanceLine"></span></div>
+      </div>
+    </header>
+
+    <main class="card card--glass" id="home">
+      <form id="infoForm" class="form">
+        <div class="field">
+          <label class="label" for="name">姓名</label>
+          <input class="input" type="text" id="name" placeholder="如：张三" required />
+        </div>
+        <div class="field">
+          <label class="label" for="college">学院</label>
+          <input class="input" type="text" id="college" placeholder="如：材料科学与工程学院" required />
+        </div>
+        <div class="field">
+          <label class="label" for="studentId">学号</label>
+          <input class="input" type="text" id="studentId" placeholder="如：2025xxxxx" required inputmode="numeric" />
+        </div>
+        <div class="field">
+          <span class="label">性别</span>
+          <div class="seg">
+            <input type="radio" id="g-m" name="gender" value="男" required>
+            <label for="g-m">男</label>
+            <input type="radio" id="g-f" name="gender" value="女">
+            <label for="g-f">女</label>
+          </div>
+        </div>
+        <button type="submit" class="btn btn--primary btn--lg">开始测评</button>
+        <p class="hint">提示：仅用于校园活动，数据不对外公开</p>
+      </form>
+    </main>
+
+    <footer class="footer"><small>© 湖北大学 · 浪漫测评</small></footer>
+  </div>
+
+  <!-- Quiz -->
+  <div id="quiz" class="sheet hidden" role="dialog" aria-modal="true">
+    <div class="sheet__bar">
+      <button id="quizClose" class="icon-btn" aria-label="关闭">✕</button>
+      <div class="progress"><div id="prog" class="progress__bar"></div></div>
+      <span id="progText" class="progress__text">0/24</span>
+    </div>
+    <div id="quizBody" class="sheet__body"></div>
+    <div class="sheet__actions sheet__actions--raised">
+      <button id="prevQ" class="btn btn--ghost btn--xl" disabled>上一题</button>
+      <button id="nextQ" class="btn btn--primary btn--xl">下一题</button>
+    </div>
+  </div>
+
+  <!-- Poster result (no download) -->
+  <section id="posterSection" class="hidden">
+    <div class="poster-wrap small">
+      <canvas id="posterCanvas" class="poster"></canvas>
+    </div>
+    <div class="actions">
+      <button id="backHome" class="btn btn--ghost btn--lg">返回首页</button>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="mbti.js"></script>
+  <script src="poster.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
